@@ -1,0 +1,185 @@
+﻿@model CalculadoraPropinas.Models.PropinaViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Propinas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+        }
+
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+            input[type="number"]:focus,
+            select:focus {
+                outline: none;
+                border-color: #667eea;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            }
+
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+            button:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+            }
+
+        .result {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+            animation: slideIn 0.4s ease;
+        }
+
+        @@keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .result p {
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .result .total {
+            border-top: 2px solid #667eea;
+            padding-top: 15px;
+            margin-top: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Calculadora de Propinas</h1>
+
+        <form asp-action="Calcular" method="post">
+            <div class="form-group">
+                <label for="MontoCuenta">Monto de la Cuenta ($):</label>
+                <input type="number"
+                       asp-for="MontoCuenta"
+                       step="0.01"
+                       min="0"
+                       placeholder="Ejemplo: 50.00"
+                       required />
+            </div>
+
+            <div class="form-group">
+                <label for="PorcentajePropina">Porcentaje de Propina:</label>
+                <select asp-for="PorcentajePropina">
+                    <option value="10">10% - Servicio Básico</option>
+                    <option value="15" selected>15% - Servicio Estándar</option>
+                    <option value="18">18% - Buen Servicio</option>
+                    <option value="20">20% - Excelente Servicio</option>
+                    <option value="25">25% - Servicio Excepcional</option>
+                </select>
+            </div>
+
+            <button type="submit">Calcular Propina</button>
+        </form>
+
+        @if (Model != null && Model.TotalPagar > 0)
+        {
+            <div class="result">
+                <h3>📊 Resultado del Cálculo:</h3>
+                <p>
+                    <span>Monto de la Cuenta:</span>
+                    <strong>$@Model.MontoCuenta.ToString("N2")</strong>
+                </p>
+                <p>
+                    <span>Propina (@Model.PorcentajePropina%):</span>
+                    <strong>$@Model.MontoPropina.ToString("N2")</strong>
+                </p>
+                <p class="total">
+                    <span>Total a Pagar:</span>
+                    <span>$@Model.TotalPagar.ToString("N2")</span>
+                </p>
+            </div>
+        }
+    </div>
+</body>
+</html>
